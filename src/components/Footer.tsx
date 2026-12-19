@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, FlaskConical, ArrowRight } from 'lucide-react';
+import { Building2, FlaskConical, Leaf, ArrowRight } from 'lucide-react';
 import { getCompanyInfo, INTECH_LOGO } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -24,8 +24,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
             </h3>
             <p className="text-xs text-slate-600 max-w-2xl">
               {isEn
-                ? 'Discuss MedikaHIS SIMRS, MedikaLAB LIS, or medical device integration with PT. Intech Multi Solusi consultants.'
-                : 'Diskusikan implementasi SIMRS MedikaHIS, LIS MedikaLAB, atau integrasi perangkat medis bersama tim konsultan teknologi PT. Intech Multi Solusi.'}
+                ? 'Discuss MedikaHIS SIMRS, MedikaLAB LIS, MedikaEnviro, or medical device integration with PT. Intech Multi Solusi consultants.'
+                : 'Diskusikan implementasi SIMRS MedikaHIS, LIS MedikaLAB, MedikaEnviro, atau integrasi perangkat medis bersama tim konsultan teknologi PT. Intech Multi Solusi.'}
             </p>
           </div>
           <button
@@ -85,6 +85,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
                 >
                   <FlaskConical className="w-3.5 h-3.5 text-teal-600" />
                   <span>MedikaLAB — LIS</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('medikaenviro')}
+                  className="text-emerald-700 font-bold hover:text-emerald-800 transition-colors text-left flex items-center gap-1.5"
+                >
+                  <Leaf className="w-3.5 h-3.5 text-emerald-600" />
+                  <span>MedikaEnviro — {isEn ? 'Env. Chem' : 'Kimia Lingk.'}</span>
                 </button>
               </li>
               <li>
@@ -206,6 +215,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
             <span>MedikaHIS</span>
             <span>•</span>
             <span>MedikaLAB LIS</span>
+            <span>•</span>
+            <span>MedikaEnviro</span>
             <span>•</span>
             <span>Analyzer Interfacing</span>
             <span>•</span>

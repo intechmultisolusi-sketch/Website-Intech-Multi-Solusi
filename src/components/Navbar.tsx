@@ -12,7 +12,13 @@ import {
   SlidersHorizontal,
   Globe,
 } from 'lucide-react';
-import { getCompanyInfo, INTECH_LOGO, MEDIKAHIS_LOGO, MEDIKALAB_LOGO } from '../data/companyData';
+import {
+  getCompanyInfo,
+  INTECH_LOGO,
+  MEDIKAHIS_LOGO,
+  MEDIKALAB_LOGO,
+  MEDIKAENVIRO_LOGO,
+} from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
@@ -99,11 +105,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
             </button>
             <button
               onClick={() => handleNavClick('about')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'about' ? 'text-sky-600 bg-sky-50' : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
               }`}
             >
-              {isEn ? 'About Us' : 'Tentang Kami'}
+              {isEn ? 'About' : 'Tentang'}
             </button>
 
             {/* Dropdown Healthcare Solutions */}
@@ -114,13 +120,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
             >
               <button
                 onClick={() => handleNavClick('healthcare')}
-                className={`px-2.5 py-2 text-xs font-bold rounded-lg flex items-center gap-1 transition-colors whitespace-nowrap ${
-                  ['healthcare', 'medikahis', 'medikalab'].includes(currentPage)
+                className={`px-2 py-2 text-xs font-bold rounded-lg flex items-center gap-1 transition-colors whitespace-nowrap ${
+                  ['healthcare', 'medikahis', 'medikalab', 'medikaenviro'].includes(currentPage)
                     ? 'text-sky-600 bg-sky-50'
                     : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
                 }`}
               >
-                <span>{isEn ? 'Healthcare' : 'Solusi Kesehatan'}</span>
+                <span>{isEn ? 'Solutions' : 'Solusi'}</span>
                 <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
 
@@ -181,6 +187,29 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
                     </div>
                   </button>
 
+                  {/* MedikaEnviro */}
+                  <button
+                    onClick={() => handleNavClick('medikaenviro')}
+                    className="w-full text-left p-2.5 rounded-xl bg-emerald-50/60 hover:bg-emerald-100/60 border border-emerald-200/80 transition-colors flex items-start gap-2.5 mb-1.5 group"
+                  >
+                    <img
+                      src={MEDIKAENVIRO_LOGO}
+                      alt="MedikaEnviro"
+                      className="h-7 w-16 object-contain bg-white rounded-lg p-1 border border-emerald-200 shrink-0 mt-0.5"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="font-bold text-xs text-emerald-900 flex items-center justify-between gap-1">
+                        <span>MedikaEnviro</span>
+                        <span className="text-[9px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-mono shrink-0">
+                          {isEn ? 'NEW' : 'BARU'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-emerald-800">
+                        {isEn ? 'Environmental chemistry & SNI lab module' : 'Modul kimia lingkungan & uji air SNI'}
+                      </div>
+                    </div>
+                  </button>
+
                   <button
                     onClick={() => handleNavClick('integration')}
                     className="w-full text-left p-2.5 rounded-xl hover:bg-slate-50 transition-colors flex items-start gap-2.5 group"
@@ -216,7 +245,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
 
             <button
               onClick={() => handleNavClick('medikahis')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'medikahis'
                   ? 'text-sky-700 bg-sky-50'
                   : 'text-sky-700 hover:text-sky-800 hover:bg-sky-50/60'
@@ -227,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
 
             <button
               onClick={() => handleNavClick('medikalab')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'medikalab'
                   ? 'text-teal-700 bg-teal-50'
                   : 'text-teal-700 hover:text-teal-800 hover:bg-teal-50/60'
@@ -237,17 +266,28 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
             </button>
 
             <button
+              onClick={() => handleNavClick('medikaenviro')}
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+                currentPage === 'medikaenviro'
+                  ? 'text-emerald-700 bg-emerald-50'
+                  : 'text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50/60'
+              }`}
+            >
+              MedikaEnviro
+            </button>
+
+            <button
               onClick={() => handleNavClick('custom-software')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'custom-software' ? 'text-sky-600 bg-sky-50' : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
               }`}
             >
-              {isEn ? 'Software' : 'Software'}
+              Software
             </button>
 
             <button
               onClick={() => handleNavClick('integration')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'integration' ? 'text-sky-600 bg-sky-50' : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
               }`}
             >
@@ -256,16 +296,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
 
             <button
               onClick={() => handleNavClick('it-solutions')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'it-solutions' ? 'text-sky-600 bg-sky-50' : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
               }`}
             >
-              IT Solutions
+              IT
             </button>
 
             <button
               onClick={() => handleNavClick('industries')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'industries' ? 'text-sky-600 bg-sky-50' : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
               }`}
             >
@@ -274,7 +314,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
 
             <button
               onClick={() => handleNavClick('insights')}
-              className={`px-2.5 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
+              className={`px-2 py-2 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
                 currentPage === 'insights' ? 'text-sky-600 bg-sky-50' : 'text-slate-700 hover:text-sky-600 hover:bg-slate-50'
               }`}
             >
@@ -431,6 +471,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onOpenE
                 </span>
                 <span className="text-[9px] bg-teal-700 text-white px-1.5 py-0.5 rounded font-mono">
                   {isEn ? 'FOCUS' : 'FOKUS'}
+                </span>
+              </button>
+              <button
+                onClick={() => handleNavClick('medikaenviro')}
+                className="w-full text-left py-2 px-2.5 bg-emerald-100/70 text-emerald-900 rounded-lg text-xs font-bold flex items-center justify-between gap-2"
+              >
+                <span className="flex items-center gap-2">
+                  <img
+                    src={MEDIKAENVIRO_LOGO}
+                    alt="MedikaEnviro"
+                    className="h-5 w-12 object-contain bg-white rounded px-1"
+                  />
+                  <span>MedikaEnviro — {isEn ? 'Env. Chem' : 'Kimia Lingk.'}</span>
+                </span>
+                <span className="text-[9px] bg-emerald-700 text-white px-1.5 py-0.5 rounded font-mono">
+                  {isEn ? 'NEW' : 'BARU'}
                 </span>
               </button>
               <button

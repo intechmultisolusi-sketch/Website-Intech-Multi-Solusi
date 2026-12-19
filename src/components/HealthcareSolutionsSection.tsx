@@ -11,6 +11,7 @@ import {
   ChevronRight,
   CheckCircle2,
   ArrowRight,
+  Leaf,
 } from 'lucide-react';
 import { getHealthcareSolutions, HealthcareSolution } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
@@ -43,6 +44,8 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
         return <Building2 className="w-6 h-6" />;
       case 'medikalab':
         return <FlaskConical className="w-6 h-6" />;
+      case 'medikaenviro':
+        return <Leaf className="w-6 h-6" />;
       case 'ris':
         return <Activity className="w-6 h-6" />;
       case 'emr':
@@ -74,8 +77,8 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
           </h2>
           <p className="mt-4 text-base text-slate-600 leading-relaxed">
             {isEn
-              ? 'We deliver integrated information systems and medical technology solutions—including MedikaHIS and MedikaLAB—to build connected, efficient, data-driven healthcare operations.'
-              : 'Kami menghadirkan solusi sistem informasi dan integrasi teknologi—termasuk MedikaHIS dan MedikaLAB—untuk membantu fasilitas kesehatan membangun operasional yang lebih terhubung, efisien, dan berbasis data.'}
+              ? 'We deliver integrated information systems and medical technology solutions—including MedikaHIS, MedikaLAB, and MedikaEnviro—to build connected, efficient, data-driven healthcare and laboratory operations.'
+              : 'Kami menghadirkan solusi sistem informasi dan integrasi teknologi—termasuk MedikaHIS, MedikaLAB, dan MedikaEnviro—untuk membantu fasilitas kesehatan dan laboratorium membangun operasional yang lebih terhubung, efisien, dan berbasis data.'}
           </p>
         </div>
 
@@ -84,7 +87,7 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
           {[
             { id: 'all', label: isEn ? 'All Healthcare Solutions' : 'Semua Solusi Healthcare' },
             { id: 'core', label: isEn ? 'Hospital Core (MedikaHIS) & Clinical' : 'Sistem Inti RS (MedikaHIS) & Klinis' },
-            { id: 'lab', label: isEn ? 'Laboratory & Analyzers (MedikaLAB)' : 'Laboratorium & Analyzer (MedikaLAB)' },
+            { id: 'lab', label: isEn ? 'Labs & Environment (MedikaLAB & MedikaEnviro)' : 'Laboratorium & Lingkungan (MedikaLAB & MedikaEnviro)' },
             { id: 'integration', label: isEn ? 'Integration, PACS & Bridging' : 'Integrasi, PACS & Bridging' },
             { id: 'analytics', label: isEn ? 'Dashboard & Data Analytics' : 'Dashboard & Analitik Data' },
           ].map((filter) => (
@@ -103,10 +106,11 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredSolutions.map((solution) => {
             const isMedikaHis = solution.id === 'his';
             const isMedikaLab = solution.id === 'medikalab';
+            const isMedikaEnviro = solution.id === 'medikaenviro';
             const isDeviceInterfacing = solution.id === 'device-integration';
 
             return (
@@ -117,6 +121,8 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
                     ? 'bg-gradient-to-b from-sky-50/70 to-white border-2 border-sky-500 shadow-md hover:shadow-xl hover:-translate-y-1'
                     : isMedikaLab
                     ? 'bg-gradient-to-b from-teal-50/60 to-white border-2 border-teal-500 shadow-md hover:shadow-xl hover:-translate-y-1'
+                    : isMedikaEnviro
+                    ? 'bg-gradient-to-b from-emerald-50/60 to-white border-2 border-emerald-500 shadow-md hover:shadow-xl hover:-translate-y-1'
                     : isDeviceInterfacing
                     ? 'bg-gradient-to-b from-sky-50/40 to-white border border-sky-300 hover:border-sky-500 hover:shadow-lg hover:-translate-y-1'
                     : 'bg-white border border-slate-200 hover:border-sky-500 hover:shadow-lg hover:-translate-y-1'
@@ -126,7 +132,11 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
                 {solution.badge && (
                   <span
                     className={`absolute top-4 right-4 text-[9px] font-mono font-bold px-2 py-0.5 rounded shadow-xs ${
-                      isMedikaLab ? 'bg-teal-600 text-white' : 'bg-sky-600 text-white'
+                      isMedikaEnviro
+                        ? 'bg-emerald-600 text-white'
+                        : isMedikaLab
+                        ? 'bg-teal-600 text-white'
+                        : 'bg-sky-600 text-white'
                     }`}
                   >
                     {solution.badge}
@@ -134,17 +144,21 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
                 )}
 
                 <div>
-                  {/* Product Logo (MedikaHIS / MedikaLAB) OR Icon */}
+                  {/* Product Logo (MedikaHIS / MedikaLAB / MedikaEnviro) OR Icon */}
                   {solution.logo ? (
                     <div
                       className={`h-12 mb-5 inline-flex items-center px-3 py-1.5 bg-white rounded-xl border shadow-xs ${
-                        isMedikaHis ? 'border-sky-200' : 'border-teal-200'
+                        isMedikaHis
+                          ? 'border-sky-200'
+                          : isMedikaEnviro
+                          ? 'border-emerald-200'
+                          : 'border-teal-200'
                       }`}
                     >
                       <img
                         src={solution.logo}
                         alt={solution.logoAlt || solution.name}
-                        className="h-8 w-auto max-w-[140px] object-contain"
+                        className="h-8 w-auto max-w-[145px] object-contain"
                       />
                     </div>
                   ) : (
@@ -173,7 +187,11 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
                       <li key={idx} className="flex items-start gap-1.5">
                         <CheckCircle2
                           className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                            isMedikaLab ? 'text-teal-600' : 'text-sky-600'
+                            isMedikaEnviro
+                              ? 'text-emerald-600'
+                              : isMedikaLab
+                              ? 'text-teal-600'
+                              : 'text-sky-600'
                           }`}
                         />
                         <span className="line-clamp-1">{item}</span>
@@ -186,7 +204,11 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
                   <button
                     onClick={() => onSelectSolution(solution)}
                     className={`text-xs font-bold flex items-center gap-1 transition-colors ${
-                      isMedikaLab ? 'text-teal-700 hover:text-teal-800' : 'text-sky-600 hover:text-sky-700'
+                      isMedikaEnviro
+                        ? 'text-emerald-700 hover:text-emerald-800'
+                        : isMedikaLab
+                        ? 'text-teal-700 hover:text-teal-800'
+                        : 'text-sky-600 hover:text-sky-700'
                     }`}
                   >
                     <span>{isEn ? 'Learn More' : 'Pelajari Solusi'}</span>
@@ -197,7 +219,9 @@ export const HealthcareSolutionsSection: React.FC<HealthcareSolutionsSectionProp
                     <button
                       onClick={() => onNavigate(solution.dedicatedPage!)}
                       className={`text-[10px] font-bold px-2 py-1 rounded transition-colors ${
-                        isMedikaLab
+                        isMedikaEnviro
+                          ? 'text-emerald-700 bg-emerald-100 hover:bg-emerald-200'
+                          : isMedikaLab
                           ? 'text-teal-700 bg-teal-100 hover:bg-teal-200'
                           : 'text-sky-700 bg-sky-100 hover:bg-sky-200'
                       }`}

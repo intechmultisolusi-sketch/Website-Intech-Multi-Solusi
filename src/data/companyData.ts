@@ -3,11 +3,17 @@ import { Language } from '../context/LanguageContext';
 export const INTECH_LOGO = '/assets/aistudio/LOGO_INTECH_-_1_503038d4.png';
 export const MEDIKAHIS_LOGO = '/assets/aistudio/MedikaHIS_10375a28.png';
 export const MEDIKALAB_LOGO = '/assets/aistudio/MedikaLab_7adcba76.png';
+export const MEDIKAENVIRO_LOGO = '/assets/aistudio/MedikaEnviro_310eed70.png';
 
 export const MEDIKAHIS_FLYERS = {
   classification: '/assets/aistudio/FLYER_1_b6886b00.jpeg',
   modules: '/assets/aistudio/FLYER_2_c6852342.jpeg',
   overview: '/assets/aistudio/FLYER_3_f523f3d5.jpeg',
+};
+
+export const MEDIKAENVIRO_SCREENS = {
+  dashboard: '/assets/aistudio/image_bf7498ae.png',
+  analysis: '/assets/aistudio/image_875e31fa.png',
 };
 
 export interface HealthcareSolution {
@@ -448,6 +454,138 @@ export const getMedikaHisFlyers = (lang: Language) => [
   },
 ];
 
+export const getMedikaEnviroStages = (lang: Language) =>
+  lang === 'en'
+    ? [
+        {
+          step: '01',
+          title: 'Registration',
+          desc: 'Client intake, sample classification, bottle & volume logging, TAT deadline assignment, and payment status tracking.',
+        },
+        {
+          step: '02',
+          title: 'Preparation',
+          desc: 'Receiving condition checks, preservation logging (e.g. HNO₃), temperature verification, and sample readiness screening.',
+        },
+        {
+          step: '03',
+          title: 'Analysis',
+          desc: 'Structured entry of test results per SNI, Electrometry, and Spectrophotometry methods against regulatory limits.',
+        },
+        {
+          step: '04',
+          title: 'Validation',
+          desc: 'Technical review and anomaly flagging for parameters exceeding maximum allowable environmental thresholds.',
+        },
+        {
+          step: '05',
+          title: 'Authentication',
+          desc: 'Supervisor and Lab Head sign-off queue with traceable digital approval timestamps before release.',
+        },
+        {
+          step: '06',
+          title: 'Print Report',
+          desc: 'Clean, standardized Test Result Certificate (LHU) ready to print, archive, or deliver digitally to clients.',
+        },
+      ]
+    : [
+        {
+          step: '01',
+          title: 'Registrasi',
+          desc: 'Pendaftaran sampel pelanggan, klasifikasi jenis uji, pencatatan botol & volume, target TAT, serta status pembayaran.',
+        },
+        {
+          step: '02',
+          title: 'Preparasi',
+          desc: 'Pemeriksaan kondisi sampel terima, suhu penerimaan, bahan pengawet (mis. HNO₃), dan kelayakan uji (TMS/Memenuhi Syarat).',
+        },
+        {
+          step: '03',
+          title: 'Analisis',
+          desc: 'Input hasil pengujian parameter sesuai metode SNI, Elektrometri, dan Spektrofotometri terhadap batas maksimum.',
+        },
+        {
+          step: '04',
+          title: 'Validasi',
+          desc: 'Verifikasi teknis hasil uji dan penandaan otomatis parameter yang melewati ambang batas baku mutu.',
+        },
+        {
+          step: '05',
+          title: 'Autentikasi',
+          desc: 'Antrean pengesahan berjenjang oleh penyelia & kepala laboratorium lengkap dengan jejak audit digital.',
+        },
+        {
+          step: '06',
+          title: 'Print Hasil',
+          desc: 'Penerbitan Laporan Hasil Uji (LHU) resmi berformat rapi siap cetak maupun distribusi digital ke pelanggan.',
+        },
+      ];
+
+export const getMedikaEnviroSampleTypes = (lang: Language) =>
+  lang === 'en'
+    ? [
+        { id: 'air-minum', name: 'Drinking Water', example: 'PDAM / Bottled Water Intake', tat: '10 Days' },
+        { id: 'air-limbah', name: 'Wastewater', example: 'Industrial Effluent & IPAL', tat: '10 Days' },
+        { id: 'air-sungai', name: 'River / Surface Water', example: 'Environmental Agency (DLH) Monitoring', tat: '10 Days' },
+        { id: 'air-tanah', name: 'Groundwater', example: 'Borehole & Production Wells', tat: '10 Days' },
+        { id: 'air-kolam', name: 'Swimming Pool Water', example: 'Hotel & Hospitality Hygiene', tat: '10 Days' },
+        { id: 'pangan', name: 'Food & Beverage', example: 'Quality & Safety Lab Testing', tat: '10 Days' },
+      ]
+    : [
+        { id: 'air-minum', name: 'Air Minum', example: 'PDAM Tirta Sejahtera / Intake', tat: '10 Hari' },
+        { id: 'air-limbah', name: 'Air Limbah', example: 'Limbah Industri & IPAL', tat: '10 Hari' },
+        { id: 'air-sungai', name: 'Air Sungai', example: 'Pemantauan DLH & Badan Air', tat: '10 Hari' },
+        { id: 'air-tanah', name: 'Air Tanah', example: 'Sumur Bor & Air Baku Industri', tat: '10 Hari' },
+        { id: 'air-kolam', name: 'Air Kolam', example: 'Kolam Renang Hotel & Fasilitas Publik', tat: '10 Hari' },
+        { id: 'pangan', name: 'Pangan & Minuman', example: 'Uji Keamanan & Mutu Produk Pangan', tat: '10 Hari' },
+      ];
+
+export const getMedikaEnviroParameters = (lang: Language) =>
+  lang === 'en'
+    ? [
+        { parameter: 'Odor', method: 'SNI 01-3554-2006', unit: '-', limit: 'Odorless', inputType: 'Select' },
+        { parameter: 'Total Dissolved Solids (TDS)', method: 'Electrometry', unit: 'mg/L', limit: '< 300', inputType: 'Numeric' },
+        { parameter: 'Turbidity', method: 'Spectrophotometry', unit: 'NTU', limit: '< 3', inputType: 'Numeric' },
+        { parameter: 'Temperature', method: 'Electrometry', unit: '°C', limit: 'Ambient ± 3', inputType: 'Numeric' },
+        { parameter: 'Color', method: 'Spectrophotometry', unit: 'TCU', limit: '10', inputType: 'Numeric' },
+      ]
+    : [
+        { parameter: 'Bau', method: 'SNI 01-3554-2006', unit: '-', limit: 'Tidak Berbau', inputType: 'Pilihan' },
+        { parameter: 'Zat Padat Terlarut', method: 'Elektrometri', unit: 'mg/L', limit: '< 300', inputType: 'Angka' },
+        { parameter: 'Kekeruhan', method: 'Spektrofotometri', unit: 'NTU', limit: '< 3', inputType: 'Angka' },
+        { parameter: 'Suhu', method: 'Elektrometri', unit: '°C', limit: 'Suhu Udara ± 3', inputType: 'Angka' },
+        { parameter: 'Warna', method: 'Spektrofotometri', unit: 'TCU', limit: '10', inputType: 'Angka' },
+      ];
+
+export const getMedikaEnviroScreens = (lang: Language) => [
+  {
+    id: 'dashboard',
+    image: MEDIKAENVIRO_SCREENS.dashboard,
+    tag: lang === 'en' ? 'Registration & Monitoring' : 'Registrasi & Monitoring TAT',
+    title:
+      lang === 'en'
+        ? 'Sample Registration Dashboard & TAT Tracking'
+        : 'Dashboard Registrasi Sampel & Monitoring TAT',
+    desc:
+      lang === 'en'
+        ? 'Real-time summary of Total Samples, Active Preparation, Active Testing, Pending Authentication, and Overdue TAT alerts across drinking water, wastewater, river, groundwater, pool, and food samples.'
+        : 'Ringkasan real-time Total Sampel, Preparasi Aktif, Pengujian Aktif, Menunggu Autentikasi, dan Melewati Batas Waktu (TAT) untuk sampel air minum, limbah, sungai, tanah, kolam, hingga pangan.',
+  },
+  {
+    id: 'analysis',
+    image: MEDIKAENVIRO_SCREENS.analysis,
+    tag: lang === 'en' ? 'Testing & Parameter Input' : 'Detail Sampel & Input Hasil',
+    title:
+      lang === 'en'
+        ? 'Sample Detail & SNI Parameter Result Entry'
+        : 'Detail Informasi Sampel & Input Parameter Uji SNI',
+    desc:
+      lang === 'en'
+        ? 'Complete chain-of-custody metadata (sampling location, bottle count, volume, temperature, preservative HNO₃) paired with structured parameter testing rows (SNI, Electrometry, Spectrophotometry) and regulatory max limits.'
+        : 'Metadata chain-of-custody lengkap (lokasi sampling, jumlah botol, volume, suhu terima, pengawet HNO₃) yang terhubung dengan tabel input hasil uji (SNI, Elektrometri, Spektrofotometri) beserta batas maksimum.',
+  },
+];
+
 export const getHealthcareSolutions = (lang: Language): HealthcareSolution[] =>
   lang === 'en'
     ? [
@@ -509,6 +647,34 @@ export const getHealthcareSolutions = (lang: Language): HealthcareSolution[] =>
             'Compatible with major diagnostic laboratory analyzers',
           ],
           interfaceProtocols: ['ASTM E1381 / E1394', 'HL7 v2.x', 'RS-232 Serial', 'TCP/IP Socket'],
+          customizable: true,
+        },
+        {
+          id: 'medikaenviro',
+          name: 'Environmental Chemistry Module — MedikaEnviro',
+          shortName: 'MedikaEnviro',
+          category: 'lab',
+          badge: 'NEW MODULE',
+          logo: MEDIKAENVIRO_LOGO,
+          logoAlt: 'MedikaEnviro Environmental Chemistry Logo',
+          dedicatedPage: 'medikaenviro',
+          tagline: 'End-to-End Environmental & Water Quality Lab Testing System',
+          description:
+            'Specialized environmental chemistry module managing drinking water, wastewater, river, groundwater, swimming pool, and food testing from registration through SNI parameter analysis, authentication, and LHU reporting.',
+          detailedScope: [
+            '6-Stage Workflow: Registration, Preparation, Analysis, Validation, Authentication & Print',
+            'Sample Intake: Drinking water, wastewater, river, groundwater, pool & food',
+            'Chain-of-Custody Metadata: Bottle count, volume, temperature & preservative (HNO₃)',
+            'TAT Monitoring: Automated alerts for overdue turnaround times (e.g. 10-day SLA)',
+            'Standardized Methods: SNI, Electrometry & Spectrophotometry parameter templates',
+            'Non-Conformity Tracking: Unqualified sample (TMS) & payment status filtering',
+          ],
+          keyBenefits: [
+            'Ensures full traceability from field sampling to signed test certificates (LHU)',
+            'Flags parameters exceeding environmental quality thresholds automatically',
+            'Built directly on the MedikaLAB platform for unified laboratory operations',
+          ],
+          interfaceProtocols: ['SNI 01-3554-2006', 'Electrometry', 'Spectrophotometry', 'Digital LHU PDF'],
           customizable: true,
         },
         {
@@ -706,6 +872,34 @@ export const getHealthcareSolutions = (lang: Language): HealthcareSolution[] =>
             'Kompatibel dengan berbagai instrumen laboratorium terkemuka',
           ],
           interfaceProtocols: ['ASTM E1381 / E1394', 'HL7 v2.x', 'RS-232 Serial', 'TCP/IP Socket'],
+          customizable: true,
+        },
+        {
+          id: 'medikaenviro',
+          name: 'Modul Kimia Lingkungan — MedikaEnviro',
+          shortName: 'MedikaEnviro',
+          category: 'lab',
+          badge: 'MODUL BARU',
+          logo: MEDIKAENVIRO_LOGO,
+          logoAlt: 'Logo MedikaEnviro Environmental Chemistry',
+          dedicatedPage: 'medikaenviro',
+          tagline: 'Sistem Pengelolaan Pengujian Sampel Lingkungan, Air & Pangan',
+          description:
+            'Modul Kimia Lingkungan terpadu untuk mengelola pengujian air minum, air limbah, air sungai, air tanah, air kolam, hingga pangan—mulai dari registrasi, preparasi, analisis parameter SNI, validasi, autentikasi, hingga cetak Laporan Hasil Uji (LHU).',
+          detailedScope: [
+            'Alur 6 Tahap: Registrasi, Preparasi, Analisis, Validasi, Autentikasi & Print Hasil',
+            'Ragam Sampel: Air Minum, Air Limbah, Air Sungai, Air Tanah, Air Kolam & Pangan',
+            'Metadata Chain-of-Custody: Botol, volume, suhu terima & pengawet (HNO₃)',
+            'Monitoring TAT Otomatis: Peringatan sampel melewati batas waktu penanganan',
+            'Template Metode Uji: SNI, Elektrometri & Spektrofotometri sesuai baku mutu',
+            'Manajemen Status: Tab Tidak Memenuhi Syarat (TMS) & status pembayaran',
+          ],
+          keyBenefits: [
+            'Keterlacakan penuh dari pengambilan sampel lapangan hingga penerbitan LHU',
+            'Deteksi dini hasil pengujian yang melebihi batas maksimum baku mutu',
+            'Terintegrasi dalam ekosistem MedikaLAB untuk efisiensi operasional lab',
+          ],
+          interfaceProtocols: ['SNI 01-3554-2006', 'Elektrometri', 'Spektrofotometri', 'PDF LHU Resmi'],
           customizable: true,
         },
         {

@@ -10,6 +10,7 @@ import { HeroSection } from './components/HeroSection';
 import { HealthcareSolutionsSection } from './components/HealthcareSolutionsSection';
 import { MedikaHisSection } from './components/MedikaHisSection';
 import { MedikaLabSection } from './components/MedikaLabSection';
+import { MedikaEnviroSection } from './components/MedikaEnviroSection';
 import { SystemIntegrationSection } from './components/SystemIntegrationSection';
 import { CustomSoftwareSection } from './components/CustomSoftwareSection';
 import { ITSolutionsSection } from './components/ITSolutionsSection';
@@ -62,6 +63,11 @@ function AppContent() {
     handleOpenConsultation('Laboratory Information System — MedikaLAB');
   };
 
+  const handleOpenMedikaEnviroDemo = () => {
+    setPrefilledSolution('Modul Kimia Lingkungan — MedikaEnviro');
+    handleOpenConsultation('Modul Kimia Lingkungan — MedikaEnviro');
+  };
+
   const handleApplyEstimator = (summary: {
     facilityType: string;
     modules: string[];
@@ -106,6 +112,13 @@ function AppContent() {
               onOpenDemoRequest={handleOpenMedikaLabDemo}
               onNavigateContact={() =>
                 handleOpenConsultation('Laboratory Information System — MedikaLAB')
+              }
+            />
+
+            <MedikaEnviroSection
+              onOpenDemoRequest={handleOpenMedikaEnviroDemo}
+              onNavigateContact={() =>
+                handleOpenConsultation('Modul Kimia Lingkungan — MedikaEnviro')
               }
             />
 
@@ -201,6 +214,19 @@ function AppContent() {
               }
             />
             <ConsultationForm prefilledSolution="Laboratory Information System — MedikaLAB" />
+          </div>
+        )}
+
+        {/* VIEW 5B: MEDIKAENVIRO STANDALONE */}
+        {currentPage === 'medikaenviro' && (
+          <div>
+            <MedikaEnviroSection
+              onOpenDemoRequest={handleOpenMedikaEnviroDemo}
+              onNavigateContact={() =>
+                handleOpenConsultation('Modul Kimia Lingkungan — MedikaEnviro')
+              }
+            />
+            <ConsultationForm prefilledSolution="Modul Kimia Lingkungan — MedikaEnviro" />
           </div>
         )}
 

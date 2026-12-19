@@ -144,8 +144,8 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
 
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                 {isEn
-                  ? 'Discuss MedikaHIS SIMRS, MedikaLAB LIS, medical device integration, or custom software requirements with PT. Intech Multi Solusi.'
-                  : 'Diskusikan kebutuhan SIMRS MedikaHIS, laboratorium MedikaLAB, integrasi perangkat medis, atau pengembangan software khusus bersama tim PT. Intech Multi Solusi.'}
+                  ? 'Discuss MedikaHIS SIMRS, MedikaLAB LIS, MedikaEnviro, medical device integration, or custom software requirements with PT. Intech Multi Solusi.'
+                  : 'Diskusikan kebutuhan SIMRS MedikaHIS, laboratorium MedikaLAB, MedikaEnviro, integrasi perangkat medis, atau pengembangan software khusus bersama tim PT. Intech Multi Solusi.'}
               </p>
             </div>
 
@@ -483,6 +483,11 @@ export const ConsultationForm: React.FC<ConsultationFormProps> = ({
                       </option>
                       <option value="Laboratory Information System — MedikaLAB">
                         Laboratory Information System (LIS) — MedikaLAB
+                      </option>
+                      <option value="Modul Kimia Lingkungan — MedikaEnviro">
+                        {isEn
+                          ? 'Environmental Chemistry Module — MedikaEnviro'
+                          : 'Modul Kimia Lingkungan — MedikaEnviro'}
                       </option>
                       <option value="Analyzer / Medical Device Integration">
                         Analyzer / Medical Device Integration

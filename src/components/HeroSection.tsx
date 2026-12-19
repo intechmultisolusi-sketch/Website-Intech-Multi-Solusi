@@ -9,6 +9,7 @@ import {
   RefreshCw,
   Database,
   SlidersHorizontal,
+  Leaf,
 } from 'lucide-react';
 import {
   getCompanyInfo,
@@ -16,6 +17,7 @@ import {
   getSyntheticInstrumentNodes,
   MEDIKAHIS_LOGO,
   MEDIKALAB_LOGO,
+  MEDIKAENVIRO_LOGO,
 } from '../data/companyData';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -97,8 +99,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl font-normal">
               {isEn
-                ? 'PT. Intech Multi Solusi empowers hospitals, clinical laboratories, and healthcare organizations with MedikaHIS, MedikaLAB, medical device integration, and custom software built around real clinical workflows.'
-                : 'PT. Intech Multi Solusi membantu rumah sakit, laboratorium klinik, dan fasilitas kesehatan mengoptimalkan operasional melalui MedikaHIS, MedikaLAB, integrasi perangkat medis, dan teknologi digital yang dirancang sesuai kebutuhan.'}
+                ? 'PT. Intech Multi Solusi empowers hospitals, clinical & environmental laboratories, and healthcare organizations with MedikaHIS, MedikaLAB, MedikaEnviro, medical device integration, and custom software built around real workflows.'
+                : 'PT. Intech Multi Solusi membantu rumah sakit, laboratorium klinik & lingkungan, dan fasilitas kesehatan mengoptimalkan operasional melalui MedikaHIS, MedikaLAB, MedikaEnviro, integrasi perangkat medis, dan teknologi digital yang dirancang sesuai kebutuhan.'}
             </p>
 
             {/* Flagship Product Logos Quick Bar */}
@@ -121,6 +123,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <img src={MEDIKALAB_LOGO} alt="MedikaLAB" className="h-6 sm:h-7 w-auto object-contain" />
                 <span className="text-[10px] font-mono font-bold text-teal-700 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded">
                   LIS
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('medikaenviro')}
+                className="flex items-center gap-2.5 px-3.5 py-2 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-xl shadow-xs transition-all group"
+              >
+                <img src={MEDIKAENVIRO_LOGO} alt="MedikaEnviro" className="h-6 sm:h-7 w-auto object-contain" />
+                <span className="text-[10px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                  ENVIRO
                 </span>
               </button>
             </div>
@@ -150,10 +162,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <FlaskConical className="w-3.5 h-3.5 text-teal-600" /> MedikaLAB LIS
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/90 flex items-center gap-1.5 font-medium">
+                <Leaf className="w-3.5 h-3.5 text-emerald-600" /> MedikaEnviro
+              </span>
+              <span className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/90 flex items-center gap-1.5 font-medium">
                 <Cpu className="w-3.5 h-3.5 text-amber-600" /> Device & Analyzer Interfacing
               </span>
               <span className="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200/90 flex items-center gap-1.5 font-medium">
-                <Database className="w-3.5 h-3.5 text-emerald-600" /> Custom Software
+                <Database className="w-3.5 h-3.5 text-slate-600" /> Custom Software
               </span>
             </div>
 
@@ -387,7 +402,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     ? 'Synthetic data for architecture demo.'
                     : 'Data sintetis untuk demonstrasi arsitektur.'}
                 </span>
-                <div className="flex items-center gap-3 shrink-0">
+                <div className="flex items-center gap-2.5 shrink-0">
                   <button
                     onClick={() => onNavigate('medikahis')}
                     className="text-sky-700 hover:text-sky-800 font-bold"
@@ -399,6 +414,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     className="text-teal-700 hover:text-teal-800 font-bold"
                   >
                     MedikaLAB →
+                  </button>
+                  <button
+                    onClick={() => onNavigate('medikaenviro')}
+                    className="text-emerald-700 hover:text-emerald-800 font-bold"
+                  >
+                    Enviro →
                   </button>
                 </div>
               </div>

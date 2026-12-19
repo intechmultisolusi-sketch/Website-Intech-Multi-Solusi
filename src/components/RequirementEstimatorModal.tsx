@@ -49,6 +49,7 @@ export const RequirementEstimatorModal: React.FC<RequirementEstimatorModalProps>
   const moduleOptions = [
     { id: 'his', name: 'Hospital Information System (HIS) — MedikaHIS' },
     { id: 'lis', name: 'Laboratory Information System — MedikaLAB' },
+    { id: 'enviro', name: 'Modul Kimia Lingkungan — MedikaEnviro' },
     { id: 'interfacing', name: 'Analyzer / Medical Device Integration' },
     { id: 'emr', name: 'Electronic Medical Record (EMR/EHR)' },
     { id: 'ris-pacs', name: 'Radiology Information System (RIS & PACS)' },
@@ -98,8 +99,8 @@ export const RequirementEstimatorModal: React.FC<RequirementEstimatorModalProps>
             </h2>
             <p className="text-xs text-slate-500">
               {isEn
-                ? 'Select your facility profile to map the right MedikaHIS, MedikaLAB, and integration modules.'
-                : 'Pilih karakteristik fasilitas kesehatan Anda untuk memetakan ruang lingkup MedikaHIS, MedikaLAB, dan integrasi yang tepat.'}
+                ? 'Select your facility profile to map the right MedikaHIS, MedikaLAB, MedikaEnviro, and integration modules.'
+                : 'Pilih karakteristik fasilitas kesehatan Anda untuk memetakan ruang lingkup MedikaHIS, MedikaLAB, MedikaEnviro, dan integrasi yang tepat.'}
             </p>
           </div>
           <button
