@@ -1,0 +1,8 @@
+{
+  "name": "Remix PT. Intech Multi Solusi",
+  "description": "Website corporate resmi PT. Intech Multi Solusi. Mitra teknologi \u0026 transformasi digital terintegrasi untuk sistem informasi rumah sakit (HIS), sistem informasi laboratorium (MedikaLAB), integrasi instrumen laboratorium, dan custom software development.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
